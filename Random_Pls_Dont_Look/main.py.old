@@ -1,0 +1,22 @@
+import plasma
+import time
+
+
+NUM_LEDS = 32
+led_strip = plasma.WS2812(NUM_LEDS, color_order=plasma.COLOR_ORDER_RGB)
+led_strip.start()
+
+
+time.sleep(0.05)
+
+def orange_purple():
+    for led in range(NUM_LEDS):
+        led_strip.set_rgb(led, 0, 0xFF, 0x00)
+        time.sleep(0.05)
+    for led in range(NUM_LEDS):
+        led_strip.set_rgb(led, 100, 0, 0)
+        time.sleep(0.05)
+
+
+while True:
+    orange_purple()
