@@ -4,7 +4,7 @@
 
 int LEDPIN = 29;
 int NUMLEDS = 18;
-Pattern blink = PatternFactory::blueOrangePurpleMoving(NUMLEDS);
+Pattern blink = PatternFactory::rainbowMoving(NUMLEDS);
 
 
 Adafruit_NeoPixel neoPixel(NUMLEDS, LEDPIN, NEO_GRB + NEO_KHZ800);

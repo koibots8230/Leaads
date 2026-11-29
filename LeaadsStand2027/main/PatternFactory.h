@@ -9,4 +9,5 @@ namespace PatternFactory{
   Pattern allColor(const RGB& color, int numLeds);
   Pattern blinkColors(const std::vector<RGB>& colors, int numLeds);
   Pattern blueOrangePurpleMoving(int numLeds);
+  Pattern rainbowMoving(int numLeds);
 }

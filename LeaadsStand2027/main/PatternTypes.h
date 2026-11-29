@@ -17,8 +17,10 @@ using Pattern = std::vector<Frame>;
 namespace Colors{
   inline constexpr RGB White = {255, 255, 255};
   inline constexpr RGB Red = {255, 0, 0};
+  inline constexpr RGB Green = {0, 255, 0};
   inline constexpr RGB Blue = {0, 0, 255};
   inline constexpr RGB Orange = {255, 50, 0};
+  inline constexpr RGB Teal = {0, 127, 127};
   inline constexpr RGB Purple = {100, 0, 127};
   inline constexpr RGB Off = {0, 0, 0};
 }

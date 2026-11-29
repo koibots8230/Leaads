@@ -79,6 +79,37 @@ namespace PatternFactory {
 
     return result;
   }
+
+  Pattern rainbowMoving(int numLeds) {
+    int halfway1 = numLeds / 2;
+    int halfway2 = halfway1;
+    if (halfway1 + halfway2 < numLeds) {
+      ++halfway2;
+    }
+    
+    Pattern result;
+    Frame blankFrame = createColorFrame(Colors::Off, numLeds);
+    Frame firstHalf = interpolate(Colors::Green, Colors::Red, halfway1);
+    Frame secondHalf = interpolate(Colors::Red, Colors::Teal, halfway2); 
+
+    for (int i = 0; i < firstHalf.size(); ++i) {
+        blankFrame[i] = firstHalf[i];
+    }
+
+    for (int i = 0; i < secondHalf.size(); ++i) {
+        blankFrame[i + firstHalf.size()] = secondHalf[i];
+    }
+
+    result.push_back(blankFrame);
+
+    for (int i = 0; i < numLeds - 1; ++i) {
+        // Circular right-shift by 1 (moves last element to the front)
+        std::rotate(blankFrame.rbegin(), blankFrame.rbegin() + 1, blankFrame.rend());
+        result.push_back(blankFrame);
+    }
+
+    return result;
+  }
 }
 
 
