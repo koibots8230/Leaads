@@ -3,7 +3,7 @@ from time import sleep
 from machine import Pin
 from neopixel import NeoPixel
 from pimoroni import RGBLED
-from plasma import plasma2040
+import plasma
 
 off: tuple[int, int, int] = (0, 0, 0)
 purple: tuple[int, int, int] = (100, 0, 127)
@@ -118,19 +118,14 @@ patterns = {
     b"1": (all_orange, 0.10),
     b"2": (all_purple, 0.10),
     b"3": (orange_purple_gradient_long, 0.01),
-    b"4": (rainbow_gradient_long, 0.01),
-    b"5": (, 0.3),
-    b"6": (, 0.01),
-    b"7": (, 0.01),
-    b"8": (, 0.05),
-    b"9": (, 0.4)
+    b"4": (rainbow_gradient_long, 0.01)
 }
 
 switch_a = Pin(12, Pin.IN, Pin.PULL_UP)
 led_pin = Pin(15,Pin.OUT)
 neo_out = NeoPixel(led_pin, num_leds, 3)
 
-uart = UART(1, 9600, tx=Pin(10), rx=Pin(9), timeout = 1)
+uart = UART(1, 9600, tx=Pin(20), rx=Pin(21), timeout = 1)
 
 animator = Animator(neo_out)
 

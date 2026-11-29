@@ -78,6 +78,10 @@ class Animator:
                 # Check for current frame getting larger than our array
                 if self.current_frame_idx >= len(self.frames):
                     self.current_frame_idx = 0
+
+
+
+                    
 def all_color(color: tuple[int, int, int]) -> list[list[tuple[int, int, int]]]:
     result = []
     frame: list[tuple[int, int, int]] = [color]*num_leds

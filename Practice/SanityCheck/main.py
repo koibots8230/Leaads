@@ -1,6 +1,9 @@
-from machine import Pin
-import neopixel
+import plasma
 
-np = neopixel.NeoPixel(Pin(15), 84)
-np.fill((50, 0, 0))
-np.write()
+NUM = 10
+FPS = 60
+
+led_strip = plasma.WS2812(NUM, color_order=plasma.COLOR_ORDER_RGB)
+
+led_strip.start(FPS)
+led_strip.set_rgb(0, 255, 0, 255)

@@ -3,13 +3,13 @@ from time import sleep
 from machine import Pin
 from neopixel import NeoPixel
 #from pimoroni import RGBLED
-from plasma import plasma2040
-#import plasma
+#from plasma import plasma2040
+import plasma
 
 off: tuple[int, int, int] = (0, 0, 0)
 scarlet: tuple[int, int, int] = (237, 33, 0)
 purple: tuple[int, int, int] = (100, 0, 127)
-white: tuple[int, int, int] = (255, 255, 355)
+white: tuple[int, int, int] = (255, 255, 255)
 
 num_leds: int = 40
 halfway = int(num_leds/2)
