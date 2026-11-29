@@ -3,8 +3,11 @@
 #include "PatternFactory.h" 
 
 
-
 namespace PatternFactory {
+
+  /**
+  Description: Creates a frame of one color of size nunLeds
+  */
   Frame createColorFrame(const RGB& color, int numLeds){
     Frame frame;
 
@@ -15,6 +18,9 @@ namespace PatternFactory {
     return frame;
   }
 
+  /**
+  Description: It creates a gradient from startcolor to end color in steps. Steps is the numLeds.
+  */
   Frame interpolate(const RGB& startColor, const RGB& endColor, int steps){
     Frame result = createColorFrame(Colors::Off, steps);
     result[0] = startColor;
@@ -39,6 +45,9 @@ namespace PatternFactory {
     return blinkColors({color}, numLeds); 
   }
 
+  /**
+  Description: Creating a pattern where each frame is one color in colors
+  */
   Pattern blinkColors(const std::vector<RGB>& colors, int numLeds) {
     Pattern result;
     
@@ -49,7 +58,7 @@ namespace PatternFactory {
     return result;
   }
 
-  Pattern blueOrangePurpleMoving(int numLeds) {
+  Pattern triColor(const RGB& startColor, const RGB& midColor, const RGB& endColor, int numLeds) {
     int halfway1 = numLeds / 2;
     int halfway2 = halfway1;
     if (halfway1 + halfway2 < numLeds) {
@@ -58,8 +67,8 @@ namespace PatternFactory {
     
     Pattern result;
     Frame blankFrame = createColorFrame(Colors::Off, numLeds);
-    Frame firstHalf = interpolate(Colors::Blue, Colors::Orange, halfway1);
-    Frame secondHalf = interpolate(Colors::Orange, Colors::Purple, halfway2); 
+    Frame firstHalf = interpolate(startColor, midColor, halfway1);
+    Frame secondHalf = interpolate(midColor, endColor, halfway2); 
 
     for (int i = 0; i < firstHalf.size(); ++i) {
         blankFrame[i] = firstHalf[i];
@@ -70,38 +79,16 @@ namespace PatternFactory {
     }
 
     result.push_back(blankFrame);
-
-    for (int i = 0; i < numLeds - 1; ++i) {
-        // Circular right-shift by 1 (moves last element to the front)
-        std::rotate(blankFrame.rbegin(), blankFrame.rbegin() + 1, blankFrame.rend());
-        result.push_back(blankFrame);
-    }
 
     return result;
-  }
+  } 
 
-  Pattern rainbowMoving(int numLeds) {
-    int halfway1 = numLeds / 2;
-    int halfway2 = halfway1;
-    if (halfway1 + halfway2 < numLeds) {
-      ++halfway2;
-    }
+  Pattern triColorRotating(const RGB& startColor, const RGB& midColor, const RGB& endColor, int numLeds) {
+
+    Pattern result = triColor(startColor, midColor, endColor, numLeds);
+    Frame blankFrame = result[0];
+   
     
-    Pattern result;
-    Frame blankFrame = createColorFrame(Colors::Off, numLeds);
-    Frame firstHalf = interpolate(Colors::Green, Colors::Red, halfway1);
-    Frame secondHalf = interpolate(Colors::Red, Colors::Teal, halfway2); 
-
-    for (int i = 0; i < firstHalf.size(); ++i) {
-        blankFrame[i] = firstHalf[i];
-    }
-
-    for (int i = 0; i < secondHalf.size(); ++i) {
-        blankFrame[i + firstHalf.size()] = secondHalf[i];
-    }
-
-    result.push_back(blankFrame);
-
     for (int i = 0; i < numLeds - 1; ++i) {
         // Circular right-shift by 1 (moves last element to the front)
         std::rotate(blankFrame.rbegin(), blankFrame.rbegin() + 1, blankFrame.rend());

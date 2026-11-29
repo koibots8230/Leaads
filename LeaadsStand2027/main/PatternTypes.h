@@ -14,6 +14,7 @@ using Frame = std::vector<RGB>;
 // All the frames combines to make an animation
 using Pattern = std::vector<Frame>;
 
+//keeps it from colliding; values set at complie time
 namespace Colors{
   inline constexpr RGB White = {255, 255, 255};
   inline constexpr RGB Red = {255, 0, 0};

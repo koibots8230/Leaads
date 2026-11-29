@@ -42,7 +42,7 @@ void Animator::advance() {
     if (_pattern->size() > 1) {
       delay(_sleepDurationMs);
       _currentFrameIdx++;
-
+      
       // Check for currrent frame getting larger than our vector
       if (_currentFrameIdx >= _pattern->size()) {
         _currentFrameIdx = 0;
